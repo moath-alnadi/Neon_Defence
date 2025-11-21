@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neon Defense</title>
+</head>
+
+<body>
+  <div id="app">
+    <header id="game-header">
+      <div class="stats-group">
+        <div class="stat">MONEY: <span id="money-display" class="value">100</span></div>
+        <div class="stat">LIVES: <span id="lives-display" class="value">20</span></div>
+        <div class="stat">WAVE: <span id="wave-display" class="value">L1 - W1</span></div>
+      </div>
+      <div class="controls-group">
+        <button id="pause-btn" class="control-btn">PAUSE</button>
+        <button id="speed-btn" class="control-btn">SPEED: 1x</button>
+        <button id="next-wave-btn" class="control-btn">NEXT WAVE</button>
+      </div>
+    </header>
+
+    <div id="game-container">
+      <canvas id="gameCanvas"></canvas>
+      <div id="ui-layer">
+        <div id="tower-selection">
+          <button class="tower-btn active" data-type="blaster" data-cost="50">BLASTER ($50)</button>
+          <button class="tower-btn" data-type="sniper" data-cost="150">SNIPER ($150)</button>
+          <button class="tower-btn" data-type="slow" data-cost="100">SLOW ($100)</button>
+          <button id="sell-btn" class="tower-btn" style="border-color: #f33; color: #f33;">SELL</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="start-screen" class="overlay">
+      <h1 class="neon-title">NEON DEFENSE</h1>
+      <button id="start-btn" class="neon-btn">START GAME</button>
+    </div>
+
+    <div id="game-over-screen" class="overlay" style="display: none;">
+      <h1 class="neon-title">GAME OVER</h1>
+      <button id="restart-btn" class="neon-btn">TRY AGAIN</button>
+    </div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
